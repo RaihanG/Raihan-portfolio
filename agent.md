@@ -5,12 +5,15 @@ Handover notes for any coding agent (Claude Code, etc.) picking up this repo on 
 ## What this is
 - Static personal academic website: `index.html`, `style.css`, `script.js`, `assets/`.
 - Repo: https://github.com/RaihanG/Raihan-portfolio
-- Live site: https://www.raihangoni.info (FreeHosting.com, DirectAdmin). HTTPS works, but plain http is not
-  redirected to it yet.
-- `.htaccess` (404 page), `404.html`, `robots.txt` and `sitemap.xml` sit next to `index.html` and are
-  uploaded with it. Update `<lastmod>` in `sitemap.xml` when the page changes.
-- **Pushing to GitHub does NOT deploy.** The owner uploads changed files by hand to
-  `/domains/raihangoni.info/public_html` in the FreeHosting file manager.
+- Live site: https://raihang.github.io (GitHub Pages, from Nov 2026). The raihangoni.info domain
+  lapsed; the owner may buy it again later (then add a `CNAME` file and set the custom domain in
+  the Pages settings, and switch the URLs in `index.html`, `robots.txt` and `sitemap.xml` back).
+- Deploy: this repo (Raihan-portfolio) is the source. The site is served from the repo
+  `RaihanG/RaihanG.github.io`, branch `master`. Publishing = push `main` there:
+  `git push pages main:master` (remote `pages` = https://github.com/RaihanG/RaihanG.github.io.git).
+  The 2020 site that lived there is kept on its branch `old-2020-site`.
+- `.nojekyll` turns off Jekyll processing. `404.html` is used by Pages automatically; `.htaccess`
+  only matters on an Apache host (kept for a future move back).
 
 ## Ground rules
 - Don't commit, push or upload unless the owner asks.
@@ -64,4 +67,4 @@ current folder (Blender otherwise resolves it against the drive root).
 
 ## Later ideas (not requested yet)
 CV download, PDF/code/BibTeX links per paper, refresh stale MICCAI/ISBI news, HTTP-to-HTTPS
-redirect or move to GitHub Pages.
+redirect when back on a custom domain.
