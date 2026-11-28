@@ -270,9 +270,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .stat-num::after { content: ""; }
 .stat.has-plus .stat-num::after { content: "+"; color: var(--accent); }
 .stat-label { font-size: 0.85rem; color: var(--text-mute); }
-.stat-note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-mute); margin-top: 14px; }
-.stat-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.stat-note a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Neon scroll spine ---------- */
 .spine {
