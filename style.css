@@ -517,25 +517,18 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .edu-field { color: var(--text-soft); font-size: 0.92rem; margin-bottom: 6px; }
 .edu-school { color: var(--text-mute); font-size: 0.88rem; }
 
-/* ---------- Awards & Skills ---------- */
+/* ---------- Awards, service ---------- */
 .two-col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
 .award-list { display: flex; flex-direction: column; gap: 4px; }
 .award-list li { display: grid; grid-template-columns: 116px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border-soft); }
 .award-list li:last-child { border-bottom: none; }
+/* Awards: two columns on wide screens */
+.award-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 0; }
+.award-grid li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
 .sub-head { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mute); font-weight: 500; margin-bottom: 6px; }
 .award-year { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); padding-top: 2px; }
 .award-list strong { font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; }
 .award-list p { color: var(--text-mute); font-size: 0.9rem; margin-top: 3px; }
-
-.skill-group { margin-bottom: 22px; }
-.skill-group h4 { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mute); margin-bottom: 12px; font-weight: 500; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips span {
-    font-size: 0.86rem; padding: 7px 13px; border-radius: 9px;
-    background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-soft);
-    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
-}
-.chips span:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 
 /* ---------- Contact ---------- */
 .contact-wrap { text-align: center; max-width: 760px; }
@@ -567,7 +560,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 /* Only hidden when JS is running (html.js), so content stays visible if scripts fail or for crawlers. */
 .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
-.card.reveal, .pub.reveal, .tl-item.reveal, .award-list li.reveal, .skill-group.reveal { transition-delay: var(--d, 0ms); }
+.card.reveal, .pub.reveal, .tl-item.reveal, .award-list li.reveal { transition-delay: var(--d, 0ms); }
 
 /* ---------- Responsive ---------- */
 /* Full nav needs ~1050px; collapse to the menu button below that. */
@@ -596,6 +589,8 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
     .hero-copy > .eyebrow { justify-self: start; }
     .hero-portrait { order: 1; justify-self: start; margin: 0 0 36px; }
     .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .award-grid { grid-template-columns: 1fr; }
+    .award-grid li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--border-soft); }
     .card-grid, .edu-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
