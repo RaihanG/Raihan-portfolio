@@ -82,34 +82,6 @@
         reveals.forEach(function (el) { io.observe(el); });
     }
 
-    /* ---------- Animated stat counters ---------- */
-    var counters = Array.prototype.slice.call(document.querySelectorAll(".stat-num[data-count]"));
-    function animateCount(el) {
-        var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-        if (prefersReduced) { el.textContent = String(target); return; }
-        var start = performance.now();
-        var dur = 1100;
-        function step(now) {
-            var t = Math.min((now - start) / dur, 1);
-            var eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = String(Math.round(eased * target));
-            if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-    }
-    if (!prefersReduced && "IntersectionObserver" in window && counters.length) {
-        // Real values are in the HTML (for no-JS and crawlers); reset to 0 so they can count up.
-        counters.forEach(function (el) { el.textContent = "0"; });
-        var co = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) { animateCount(entry.target); co.unobserve(entry.target); }
-            });
-        }, { threshold: 0.6 });
-        counters.forEach(function (el) { co.observe(el); });
-    } else {
-        counters.forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
-    }
-
     /* ---------- Active nav link (scroll spy) ---------- */
     var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
     var sections = navLinks
