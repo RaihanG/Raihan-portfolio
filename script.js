@@ -193,4 +193,17 @@
         if (textEl) textEl.textContent = email;
     });
 
+    /* ---------- Copy email to clipboard ---------- */
+    document.querySelectorAll(".copy-email").forEach(function (btn) {
+        if (!navigator.clipboard) return;
+        var label = btn.querySelector(".copy-label");
+        btn.hidden = false;
+        btn.addEventListener("click", function () {
+            navigator.clipboard.writeText(atob(btn.getAttribute("data-e"))).then(function () {
+                if (label) label.textContent = "Copied";
+                setTimeout(function () { if (label) label.textContent = "Copy address"; }, 2000);
+            });
+        });
+    });
+
 })();

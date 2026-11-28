@@ -5,7 +5,10 @@ Handover notes for any coding agent (Claude Code, etc.) picking up this repo on 
 ## What this is
 - Static personal academic website: `index.html`, `style.css`, `script.js`, `assets/`.
 - Repo: https://github.com/RaihanG/Raihan-portfolio
-- Live site: http://raihangoni.info (FreeHosting.com, DirectAdmin; HTTPS not enabled yet).
+- Live site: https://www.raihangoni.info (FreeHosting.com, DirectAdmin). HTTPS works, but plain http is not
+  redirected to it yet.
+- `.htaccess` (404 page), `404.html`, `robots.txt` and `sitemap.xml` sit next to `index.html` and are
+  uploaded with it. Update `<lastmod>` in `sitemap.xml` when the page changes.
 - **Pushing to GitHub does NOT deploy.** The owner uploads changed files by hand to
   `/domains/raihangoni.info/public_html` in the FreeHosting file manager.
 
@@ -60,5 +63,5 @@ blender -b --factory-startup -P figures-src/ppg.py  -- --out assets/fig-ppg.webp
 current folder (Blender otherwise resolves it against the drive root).
 
 ## Later ideas (not requested yet)
-Service & Teaching section, CV download, publication year badges/links, refresh stale
-MICCAI/ISBI news, HTTPS or move to GitHub Pages.
+CV download, PDF/code/BibTeX links per paper, refresh stale MICCAI/ISBI news, HTTP-to-HTTPS
+redirect or move to GitHub Pages.
